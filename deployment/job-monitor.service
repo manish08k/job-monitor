@@ -1,0 +1,22 @@
+[Unit]
+Description=Job Monitor – continuous job board watcher
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=jobmonitor
+WorkingDirectory=/opt/job-monitor
+EnvironmentFile=/opt/job-monitor/.env
+ExecStart=/opt/job-monitor/.venv/bin/python main.py
+Restart=on-failure
+RestartSec=15
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=job-monitor
+
+# Limit memory to 512 MB
+MemoryLimit=512M
+
+[Install]
+WantedBy=multi-user.target

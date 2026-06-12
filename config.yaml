@@ -1,0 +1,115 @@
+# ============================================================
+# Job Monitor v2 – Dynamic Configuration
+# Company lists are now stored in PostgreSQL (seeded on first run).
+# Use cli.py to add/remove/list companies.
+# ============================================================
+
+telegram:
+  bot_token: "${TELEGRAM_BOT_TOKEN}"
+  chat_id: "${TELEGRAM_CHAT_ID}"
+  daily_summary_hour: 9
+
+database:
+  url: "${DATABASE_URL}"
+  pool_size: 10
+  max_overflow: 20
+  echo: false
+
+scheduler:
+  interval_hours: 3
+  max_concurrent_connectors: 25
+
+# ── Location filters ─────────────────────────────────────────
+location_filters:
+  - "USA"
+  - "United States"
+  - "US"
+  - "India"
+  - "Bangalore"
+  - "Hyderabad"
+  - "Mumbai"
+  - "Remote"
+  - "Anywhere"
+  - "Worldwide"
+
+# ── Role filters (substring match, case-insensitive) ─────────
+role_filters:
+  - "Software Engineer"
+  - "SDE"
+  - "Backend Engineer"
+  - "Frontend Engineer"
+  - "Full Stack"
+  - "AI Engineer"
+  - "Machine Learning"
+  - "ML Engineer"
+  - "Research Engineer"
+  - "Applied Scientist"
+  - "Data Scientist"
+  - "GenAI"
+  - "LLM"
+  - "Quantitative"
+  - "Quant Developer"
+  - "Quant Trader"
+  - "New Grad"
+  - "University Graduate"
+  - "Intern"
+  - "Internship"
+  - "Co-op"
+
+# ── Your resume skills (for match scoring) ──────────────────
+# Leave empty to disable scoring.
+resume_skills:
+  - Python
+  - FastAPI
+  - LangChain
+  - LangGraph
+  - RAG
+  - FAISS
+  - ChromaDB
+  - OpenAI API
+  - Anthropic API
+  - Hugging Face
+  - PyTorch
+  - React
+  - Node.js
+  - Flutter
+  - PostgreSQL
+  - Redis
+  - Docker
+  - Git
+  - Machine Learning
+  - Deep Learning
+
+# ── Supplemental APIs ────────────────────────────────────────
+supplemental_apis:
+  adzuna:
+    enabled: true
+    app_id: "${ADZUNA_APP_ID}"
+    api_key: "${ADZUNA_API_KEY}"
+    countries: ["us", "in"]
+  the_muse:
+    enabled: true
+    api_key: "${MUSE_API_KEY}"
+  jooble:
+    enabled: true
+    api_key: "${JOOBLE_API_KEY}"
+
+# ── Playwright fallback ──────────────────────────────────────
+playwright:
+  enabled: true
+  headless: true
+  timeout_ms: 30000
+  user_agent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"
+
+# ── HTTP ─────────────────────────────────────────────────────
+http:
+  timeout_seconds: 30
+  max_retries: 3
+  retry_delay_seconds: 2
+
+# ── Logging ──────────────────────────────────────────────────
+logging:
+  level: "INFO"
+  file: "logs/job_monitor.log"
+  max_bytes: 10485760
+  backup_count: 5
